@@ -52,6 +52,8 @@ def fetch_weather(**context):
         current = data[i]["current"]
         all_weather.append({
             "province": province_row["province_name"],
+            "lat": province_row["province_lat"],
+            "lon": province_row["province_lon"],
             "date": current["time"],
             "temperature_c": current["temperature_2m"],
             "humidity_percent": current["relative_humidity_2m"],

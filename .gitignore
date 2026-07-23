@@ -6,3 +6,6 @@ dags/__pycache__/
 *.pyc
 .DS_Store
 dags/scripts/*.csv
+venv/
+weather-dashboard/node_modules/
+weather-dashboard/dist/
