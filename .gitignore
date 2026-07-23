@@ -1,0 +1,8 @@
+logs/
+plugins/
+config/
+.env
+dags/__pycache__/
+*.pyc
+.DS_Store
+dags/scripts/*.csv
