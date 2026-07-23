@@ -51,14 +51,25 @@ docker compose up -d
 # http://localhost:8080 (username: airflow, password: airflow)
 ```
 
-## แผนพัฒนาต่อ (Roadmap)
+## Frontend Dashboard
 
-- [ ] เพิ่มการแจ้งเตือนผ่าน Line Notify/Email เมื่อ pipeline ล้มเหลว
-- [ ] โหลดข้อมูลเข้า cloud data warehouse (BigQuery)
-- [ ] เก็บ historical data เพื่อวิเคราะห์เทรนด์อากาศย้อนหลัง
-- [ ] เพิ่ม visualization dashboard
+React + Vite dashboard แสดงผลข้อมูลจาก API:
 
-## หมายเหตุ
+- แผนที่แบบ minimal (CartoDB tile) ปักหมุดสีตามสถานะฝนปัจจุบัน (ไม่มีฝน/เล็กน้อย/ปานกลาง/หนัก)
+- ตารางข้อมูลครบทุกจังหวัด ค้นหาและเรียงลำดับได้ทุกคอลัมน์
+- สลับธีมมืด/สว่างได้ (CSS Variables)
 
-โปรเจกต์นี้ทำเพื่อการเรียนรู้และพอร์ตโฟลิโอส่วนตัว (educational/personal use)
-ใช้ Open-Meteo API แบบสาธารณะที่เปิดให้ใช้งานฟรีโดยไม่ต้องมี API key
+**ไฟล์:** `api.py`, `weather-dashboard/`
+
+### วิธีรัน Frontend
+
+```bash
+# รัน API
+source venv/bin/activate
+uvicorn api:app --reload --port 8001
+
+# รัน React (Terminal แยก)
+cd weather-dashboard
+npm install
+npm run dev
+```
